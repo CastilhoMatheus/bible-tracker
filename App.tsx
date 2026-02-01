@@ -14,6 +14,8 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { DashboardHeader } from './components/DashboardHeader';
 import { AchievementsSection } from './components/AchievementsSection';
 import { BookCard } from './components/BookCard';
+import { NotificationSettings } from './components/NotificationSettings';
+import { useNotifications } from './hooks/useNotifications';
 
 export default function App() {
   const colorScheme = useColorScheme();
@@ -29,6 +31,13 @@ export default function App() {
     handleCheckAll,
     toggleExpandedBook,
   } = useProgress();
+
+  const {
+    preferences: notificationPrefs,
+    isLoading: notificationLoading,
+    toggleEnabled: toggleNotifications,
+    updateTime: updateNotificationTime,
+  } = useNotifications();
 
   if (isLoading) {
     return <LoadingScreen />;
@@ -54,6 +63,16 @@ export default function App() {
           className="flex-1"
           showsVerticalScrollIndicator={false}
         >
+          {/* Notification Settings */}
+          <View className="mt-4">
+            <NotificationSettings
+              preferences={notificationPrefs}
+              isLoading={notificationLoading}
+              onToggleEnabled={toggleNotifications}
+              onUpdateTime={updateNotificationTime}
+            />
+          </View>
+
           {/* Achievements Section */}
           <AchievementsSection readProgress={readProgress} />
 
